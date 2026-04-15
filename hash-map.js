@@ -70,6 +70,7 @@ class HashMap {
         if(this.evaluate()) this.expand();
     }
     
+    //return 'null' if key is not exist
     get(key) {
         const theIndex = this.getBucketIndex(key);
         return this.#buckets[theIndex].get(key);
@@ -98,6 +99,7 @@ class HashMap {
         this.#size = 0;
     }
 
+    //return all keys in an array
     keys() {
         let keysArray = [];
         for(let i = 0; i < this.#capacity; i++) {
@@ -107,6 +109,7 @@ class HashMap {
         return keysArray.flat();
     }
 
+    //return all values in an array
     values() {
         let valuesArray = [];
         for(let i = 0; i < this.#capacity; i++) {
